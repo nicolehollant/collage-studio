@@ -1,0 +1,16 @@
+export const FONT_OPTIONS = [
+  { label: 'Inter', value: 'Inter', category: 'Sans Serif' },
+  { label: 'Roboto', value: 'Roboto', category: 'Sans Serif' },
+  { label: 'Montserrat', value: 'Montserrat', category: 'Sans Serif' },
+  { label: 'Poppins', value: 'Poppins', category: 'Sans Serif' },
+  { label: 'Lora', value: 'Lora', category: 'Serif' },
+  { label: 'Playfair Display', value: 'Playfair Display', category: 'Serif' },
+  { label: 'Merriweather', value: 'Merriweather', category: 'Serif' },
+  { label: 'Pacifico', value: 'Pacifico', category: 'Script' },
+  { label: 'Caveat', value: 'Caveat', category: 'Handwriting' },
+  { label: 'Dancing Script', value: 'Dancing Script', category: 'Handwriting' },
+  { label: 'Bubblegum Sans', value: 'Bubblegum Sans', category: 'Display' },
+  { label: 'Press Start 2P', value: 'Press Start 2P', category: 'Pixel' },
+  { label: 'VT323', value: 'VT323', category: 'Pixel' },
+  { label: 'Geist Pixel', value: 'Geist Pixel', category: 'Pixel' },
+]

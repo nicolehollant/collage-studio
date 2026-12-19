@@ -1,0 +1,212 @@
+.richtext-content {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 64px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Both modes participate in normal document flow */
+.richtext-content > .rich-text-editor,
+.richtext-content > .richtext-render {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 64px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Let the editor's content determine its height */
+.richtext-content .tiptap,
+.richtext-content [contenteditable='true'] {
+  min-height: 64px;
+  height: auto;
+  box-sizing: border-box;
+}
+
+/* Avoid extra spacing at the edges in either mode */
+.richtext-content .richtext-render > :first-child,
+.richtext-content .tiptap > :first-child {
+  margin-top: 0;
+}
+
+.richtext-content .richtext-render > :last-child,
+.richtext-content .tiptap > :last-child {
+  margin-bottom: 0;
+}
+
+.rt {
+  font-size: 1em;
+}
+.rt h1,
+.rt h2,
+.rt h3,
+.rt h4 {
+  margin: 0.2em 0 0.4em;
+  line-height: var(--rt-heading-line-height, 1.1);
+  font-weight: var(--rt-heading-font-weight, 700);
+}
+.rt h1 {
+  font-size: 1.8em;
+  font-family: var(--rt-h1-font-family, inherit);
+  font-size: var(--rt-h1-font-size, 1.8em);
+  font-weight: var(--rt-h1-font-weight, var(--rt-heading-font-weight, 700));
+  color: var(--rt-h1-color, inherit);
+  text-align: var(--rt-h1-text-align, inherit);
+  line-height: var(--rt-h1-line-height, var(--rt-heading-line-height, 1.1));
+  margin-top: var(--rt-h1-margin-top, 0.2em);
+  margin-bottom: var(--rt-h1-margin-bottom, 0.4em);
+}
+.rt h2 {
+  font-family: var(--rt-h2-font-family, inherit);
+  font-size: var(--rt-h2-font-size, 1.45em);
+  font-weight: var(--rt-h2-font-weight, var(--rt-heading-font-weight, 700));
+  color: var(--rt-h2-color, inherit);
+  text-align: var(--rt-h2-text-align, inherit);
+  line-height: var(--rt-h2-line-height, var(--rt-heading-line-height, 1.1));
+  margin-top: var(--rt-h2-margin-top, 0.2em);
+  margin-bottom: var(--rt-h2-margin-bottom, 0.4em);
+}
+.rt h3 {
+  font-family: var(--rt-h3-font-family, inherit);
+  font-size: var(--rt-h3-font-size, 1.2em);
+  font-weight: var(--rt-h3-font-weight, var(--rt-heading-font-weight, 700));
+  color: var(--rt-h3-color, inherit);
+  text-align: var(--rt-h3-text-align, inherit);
+  line-height: var(--rt-h3-line-height, var(--rt-heading-line-height, 1.1));
+  margin-top: var(--rt-h3-margin-top, 0.2em);
+  margin-bottom: var(--rt-h3-margin-bottom, 0.4em);
+}
+.rt h4 {
+  font-family: var(--rt-h4-font-family, inherit);
+  font-size: var(--rt-h4-font-size, 1.05em);
+  font-weight: var(--rt-h4-font-weight, var(--rt-heading-font-weight, 700));
+  color: var(--rt-h4-color, inherit);
+  text-align: var(--rt-h4-text-align, inherit);
+  line-height: var(--rt-h4-line-height, var(--rt-heading-line-height, 1.1));
+  margin-top: var(--rt-h4-margin-top, 0.2em);
+  margin-bottom: var(--rt-h4-margin-bottom, 0.4em);
+}
+.rt p {
+  font-family: var(--rt-paragraph-font-family, inherit);
+  font-size: var(--rt-paragraph-font-size, inherit);
+  font-weight: var(--rt-paragraph-font-weight, inherit);
+  color: var(--rt-paragraph-color, inherit);
+  text-align: var(--rt-paragraph-text-align, inherit);
+  line-height: var(--rt-paragraph-line-height, 1.1);
+  margin-top: var(--rt-paragraph-margin-top, 0.35em);
+  margin-bottom: var(--rt-paragraph-margin-bottom, 0.35em);
+}
+.rt ul,
+.rt ol {
+  font-family: var(--rt-list-font-family, inherit);
+  font-size: var(--rt-list-font-size, inherit);
+  font-weight: var(--rt-list-font-weight, inherit);
+  color: var(--rt-list-color, inherit);
+  text-align: var(--rt-list-text-align, inherit);
+  line-height: var(--rt-list-line-height, inherit);
+  margin-top: var(--rt-list-margin-top, 0.35em);
+  margin-bottom: var(--rt-list-margin-bottom, 0.35em);
+  padding-left: 1.4em;
+}
+.rt ul {
+  list-style: disc;
+}
+.rt ol {
+  list-style: decimal;
+}
+.rt blockquote {
+  font-family: var(--rt-blockquote-font-family, inherit);
+  font-size: var(--rt-blockquote-font-size, inherit);
+  font-weight: var(--rt-blockquote-font-weight, inherit);
+  color: var(--rt-blockquote-color, inherit);
+  text-align: var(--rt-blockquote-text-align, inherit);
+  line-height: var(--rt-blockquote-line-height, inherit);
+  margin-top: var(--rt-blockquote-margin-top, 0.5em);
+  margin-bottom: var(--rt-blockquote-margin-bottom, 0.5em);
+  padding-left: 0.8em;
+  border-left: 3px solid currentColor;
+  opacity: 0.85;
+}
+.rt pre {
+  margin: 0.5em 0;
+  padding: 0.6em 0.8em;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+}
+.rt code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+.rt a {
+  color: inherit;
+  text-decoration: underline;
+  display: inline;
+}
+.rt img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  margin: 0.5em 0;
+}
+.rt hr {
+  border: none;
+  border-top: 1px solid currentColor;
+  opacity: 0.3;
+  margin: 0.75em 0;
+}
+
+/*
+ * Make the editing view (Nuxt UI's .tiptap prose theme) look identical to the
+ * rendered view (.richtext-render), so entering/leaving edit mode doesn't make the
+ * box jump. These rules are unlayered, so they beat the theme's Tailwind utilities.
+ */
+.rt li {
+  margin: 0;
+  padding-inline-start: 0;
+}
+.rt code {
+  display: inline;
+  padding: 0.05em 0.3em;
+  border: 0;
+  border-radius: 0.25em;
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  font-weight: inherit;
+}
+.rt pre code {
+  padding: 0;
+  background: transparent;
+}
+.rt a {
+  border-bottom: 0;
+  font-weight: inherit;
+}
+.rt strong {
+  font-weight: 700;
+}
+.rt em {
+  font-style: italic;
+}
+.rt u {
+  text-decoration: underline;
+}
+.rt s,
+.rt del {
+  text-decoration: line-through;
+}
+/* the theme zeroes first/last margins (*:first:mt-0); do the same when rendered */
+.rt .richtext-render > :first-child,
+.rt .tiptap > :first-child {
+  margin-top: 0;
+}
+.rt .richtext-render > :last-child,
+.rt .tiptap > :last-child {
+  margin-bottom: 0;
+}

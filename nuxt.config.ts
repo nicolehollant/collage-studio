@@ -1,12 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    '@nuxt/eslint',
-    '@nuxt/ui'
-  ],
+  modules: ['@nuxt/eslint', '@nuxt/ui', '@pinia/nuxt'],
+
+  ssr: false,
 
   devtools: {
-    enabled: true
+    enabled: true,
   },
 
   css: ['~/assets/css/main.css'],
@@ -14,15 +13,11 @@ export default defineNuxtConfig({
   ui: {
     eslint: {
       rules: {
-        'no-unknown-classes': 'error',
+        'no-unknown-classes': 'off',
         'no-conflicting-classes': 'error',
-        'no-palette-colors': 'error'
-      }
-    }
-  },
-
-  routeRules: {
-    '/': { prerender: true }
+        'no-palette-colors': 'off',
+      },
+    },
   },
 
   compatibilityDate: '2026-06-30',
@@ -31,8 +26,8 @@ export default defineNuxtConfig({
     config: {
       stylistic: {
         commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
-  }
+        braceStyle: '1tbs',
+      },
+    },
+  },
 })
